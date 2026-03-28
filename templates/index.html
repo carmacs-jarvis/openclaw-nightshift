@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>OpenClaw NightShift Queue</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="topbar">
+        <h1>OpenClaw NightShift Queue</h1>
+        <p>Local async AI task board</p>
+      </header>
+
+      <section class="composer">
+        <form id="task-form" class="task-form">
+          <input id="title" name="title" type="text" placeholder="Title" required>
+          <input id="description" name="description" type="text" placeholder="Description">
+          <input id="workspace_id" name="workspace_id" type="text" placeholder="Workspace ID" required>
+          <button type="submit">Add Task</button>
+        </form>
+      </section>
+
+      <section class="board">
+        <div class="column">
+          <h2>To Do</h2>
+          <div id="todo" class="task-list"></div>
+        </div>
+        <div class="column">
+          <h2>In Progress</h2>
+          <div id="in_progress" class="task-list"></div>
+        </div>
+        <div class="column">
+          <h2>Finished</h2>
+          <div id="done" class="task-list"></div>
+        </div>
+      </section>
+    </main>
+
+    <script src="{{ url_for('static', filename='app.js') }}"></script>
+  </body>
+</html>
